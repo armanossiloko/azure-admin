@@ -129,9 +129,20 @@ builder.Services
             var principal = ctx.Principal
                 ?? throw new InvalidOperationException("OIDC token validated but Principal is null.");
 
-            var user = await ctx.HttpContext.RequestServices
-                .GetRequiredService<KeycloakUserProvisioner>()
-                .GetOrCreateAsync(principal);
+            ApplicationUser user;
+            try
+            {
+                user = await ctx.HttpContext.RequestServices
+                    .GetRequiredService<KeycloakUserProvisioner>()
+                    .GetOrCreateAsync(principal);
+            }
+            catch (UnverifiedEmailException ex)
+            {
+                ctx.HandleResponse();
+                ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
+                await ctx.Response.WriteAsync(ex.Message);
+                return;
+            }
 
             // Replace the principal with a minimal, stable set of local claims.
             // The cookie stores only these; no Keycloak tokens are persisted.

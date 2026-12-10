@@ -30,6 +30,7 @@ API configuration uses `Keycloak__Authority` (full realm URL), `Keycloak__Client
 - Set `KEYCLOAK_REQUIRE_HTTPS_METADATA=true`.
 - Register every public app origin’s `/signin-oidc` (and logout redirect) on the client.
 - Users are provisioned into the app database on first successful login (`KeycloakUserProvisioner`).
+- If a login's Keycloak subject is new but its e-mail belongs to an existing user (for example after re-importing a realm), it takes over that user only when Keycloak marks the e-mail as verified. Otherwise the login is refused with a 403. Set `Keycloak__AllowUnverifiedEmailLinking=true` to skip that check, only if people can't choose their own e-mail in the realm.
 
 ## Azure DevOps PAT
 

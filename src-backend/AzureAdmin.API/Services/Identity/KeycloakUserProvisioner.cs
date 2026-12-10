@@ -1,6 +1,8 @@
 using System.Security.Claims;
+using AzureAdmin.API.Configuration;
 using AzureAdmin.API.Models;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Options;
 
 namespace AzureAdmin.API.Services.Identity;
 
@@ -12,11 +14,16 @@ public sealed class KeycloakUserProvisioner
     public const string LoginProvider = "Keycloak";
 
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly KeycloakOptions _options;
     private readonly ILogger<KeycloakUserProvisioner> _logger;
 
-    public KeycloakUserProvisioner(UserManager<ApplicationUser> userManager, ILogger<KeycloakUserProvisioner> logger)
+    public KeycloakUserProvisioner(
+        UserManager<ApplicationUser> userManager,
+        IOptions<KeycloakOptions> options,
+        ILogger<KeycloakUserProvisioner> logger)
     {
         _userManager = userManager;
+        _options = options.Value;
         _logger = logger;
     }
 
@@ -47,6 +54,16 @@ public sealed class KeycloakUserProvisioner
             }
             else
             {
+                // Linking hands over the user's data and stored PATs, so the e-mail alone is not proof:
+                // the user must have been created for this subject, or Keycloak must have verified the e-mail.
+                if (user.UserName != sub && !IsEmailVerified(principal) && !_options.AllowUnverifiedEmailLinking)
+                {
+                    _logger.LogWarning(
+                        "Refused to link Keycloak subject '{Sub}' to the existing user {UserId}: its e-mail is not verified in Keycloak.",
+                        sub, user.Id);
+                    throw new UnverifiedEmailException();
+                }
+
                 await LinkAsync(user, sub);
             }
         }
@@ -60,6 +77,9 @@ public sealed class KeycloakUserProvisioner
 
         return user;
     }
+
+    private static bool IsEmailVerified(ClaimsPrincipal principal) =>
+        bool.TryParse(principal.FindFirstValue("email_verified"), out var verified) && verified;
 
     private async Task<ApplicationUser> CreateAsync(string sub, string email, string? displayName)
     {
