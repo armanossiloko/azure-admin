@@ -14,6 +14,12 @@ public sealed class KeycloakOptions
     /// <summary>Set to false in development when Keycloak runs on plain HTTP.</summary>
     public bool RequireHttpsMetadata { get; init; } = true;
 
+    /// <summary>
+    /// Lets a login take over an existing local user with the same e-mail even when Keycloak says the
+    /// e-mail is not verified. Only safe when users cannot choose their own e-mail in the realm.
+    /// </summary>
+    public bool AllowUnverifiedEmailLinking { get; init; }
+
     /// <summary>Path the OIDC middleware listens on for the authorization callback.</summary>
     public string CallbackPath { get; init; } = "/signin-oidc";
 
