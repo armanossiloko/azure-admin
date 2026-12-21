@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AccountSettingsApi, NavigationApi, NavigationOrganizationDto } from '../../api';
 import { AuthService } from '../../auth/auth.service';
@@ -7,6 +7,7 @@ import { SelectedOrgService } from '../../services/selected-org.service';
 import { ThemeService, type ThemeId, parseThemeId, THEME_OPTIONS } from '../../theme/theme.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   selector: 'app-account-settings-page',
   imports: [CommonModule, FormsModule],

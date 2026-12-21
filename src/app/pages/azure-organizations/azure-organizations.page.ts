@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AzureDevOpsOrganizationsApi, AzureDevOpsOrganizationSummaryDto, apiErrorMessage } from '../../api';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   selector: 'app-azure-organizations-page',
   imports: [CommonModule, FormsModule, RouterLink],

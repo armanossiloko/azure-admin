@@ -1,10 +1,11 @@
-import { Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { BrandingService } from './services/branding.service';
 import { ThemeService } from './theme/theme.service';
 
 @Component({
   selector: 'app-root',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.scss'

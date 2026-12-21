@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { RELEASE_LIFECYCLE_STATUS, ReleaseLifecycleStatus, ReleasesApi, ReleaseSummaryDto } from '../../api';
 import { SelectedOrgService } from '../../services/selected-org.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   selector: 'app-release-list-page',
   imports: [CommonModule, RouterLink, FormsModule],

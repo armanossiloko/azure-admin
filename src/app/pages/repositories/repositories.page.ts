@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, effect, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   AzureCatalogProjectDto,
@@ -17,6 +17,7 @@ import {
 import { SelectedOrgService } from '../../services/selected-org.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   selector: 'app-repositories-page',
   imports: [CommonModule, FormsModule],

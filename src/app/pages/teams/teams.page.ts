@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TeamDto, TeamsApi, UpdateTeamRequest, apiErrorMessage } from '../../api';
 import { SelectedOrgService } from '../../services/selected-org.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   selector: 'app-teams-page',
   imports: [CommonModule, FormsModule],
