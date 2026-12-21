@@ -3,7 +3,7 @@
 #   docker build -t azure-admin .
 
 # --- Angular SPA -------------------------------------------------------------
-FROM node:24-alpine AS frontend
+FROM node:26-alpine AS frontend
 WORKDIR /app
 
 COPY package.json package-lock.json ./
