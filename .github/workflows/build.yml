@@ -75,12 +75,12 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26 # semantic-release 26 needs >= 26.13
 
       - name: semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx --yes semantic-release@25
+        run: npx --yes semantic-release@26
 
       # Empty when there was nothing to release (only chore/docs/ci/etc. commits — style/perf do release).
       # Reading the tag on HEAD (instead of parsing semantic-release output) also makes re-runs work.
