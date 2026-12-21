@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, effect, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   AdminActionLogApi,
@@ -13,6 +13,7 @@ import {
 import { SelectedOrgService } from '../../services/selected-org.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   selector: 'app-branches-page',
   imports: [CommonModule, FormsModule],

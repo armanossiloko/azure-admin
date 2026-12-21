@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { apiErrorMessage } from '../../api';
 import { BrandingService, DEFAULT_BRANDING } from '../../services/branding.service';
@@ -19,6 +19,7 @@ export type GroupConfig = { name: string; alwaysIncluded: boolean };
 type WebhookDraft = CreateWebhookRequest & { customizeTemplates: boolean };
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   selector: 'app-settings-page',
   imports: [CommonModule, FormsModule],

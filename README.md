@@ -29,7 +29,7 @@ Tags: `latest`, semantic versions (`1.2.3`), and `sha-<short>` from CI. Helm cha
 | Layer | Technology |
 |--------|------------|
 | API | ASP.NET Core **10**, EF Core, Npgsql, Swagger |
-| SPA | **Angular 21**, TypeScript, SCSS |
+| SPA | **Angular 22**, TypeScript, SCSS |
 | Database | **PostgreSQL 16** |
 | Auth | Keycloak (OIDC) + cookies |
 | Ops | Docker / Docker Compose |

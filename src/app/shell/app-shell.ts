@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   ElementRef,
   HostListener,
@@ -31,6 +32,7 @@ import { ThemeService, type ThemeId, parseThemeId } from '../theme/theme.service
 @Component({
   standalone: true,
   selector: 'app-shell',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, FormsModule],
   templateUrl: './app-shell.html',
   styleUrl: './app-shell.scss'

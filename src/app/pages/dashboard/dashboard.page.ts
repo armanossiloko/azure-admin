@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DashboardApi, DashboardChecklistDto, DashboardDto, DashboardStatsDto } from '../../api';
 import { SelectedOrgService } from '../../services/selected-org.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   selector: 'app-dashboard',
   imports: [CommonModule, RouterLink],
