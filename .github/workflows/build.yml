@@ -149,7 +149,7 @@ jobs:
   # Publishes the chart to ghcr.io on every push to master, never on PRs.
   # appVersion is the default image tag, so a chart version always pulls the matching image:
   #   release 1.2.3       -> chart 1.2.3,                      image 1.2.3
-  #   no release (chore)  -> chart 1.2.3-master.<run>.<sha>,   image sha-<sha>   (1.2.3 = last release)
+  #   no release (chore)  -> chart 1.2.3-master.<run>.g<sha>,  image sha-<sha>   (1.2.3 = last release)
   chart-publish:
     needs: [release, image, chart-lint]
     if: ${{ !cancelled() && github.event_name == 'push' && needs.image.result == 'success' && needs.chart-lint.result == 'success' }}
@@ -175,7 +175,8 @@ jobs:
             app_version="$RELEASE_VERSION"
           else
             base="$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || echo v0.0.0)"
-            version="${base#v}-master.${GITHUB_RUN_NUMBER}.${sha}"
+            # "g" as in git describe: semver rejects an all-digit hash with a leading zero (0223935).
+            version="${base#v}-master.${GITHUB_RUN_NUMBER}.g${sha}"
             app_version="sha-${sha}"
           fi
           owner="${GITHUB_REPOSITORY_OWNER,,}"
