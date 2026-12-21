@@ -15,6 +15,10 @@ updates:
         patterns: ["*"]
         exclude-patterns: ["@angular/*", "typescript"]
         update-types: [minor, patch]
+    ignore:
+      # Each Angular major supports a narrow TypeScript range, so raise TypeScript by hand with Angular.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: nuget
     directories:
