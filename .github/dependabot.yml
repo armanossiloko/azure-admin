@@ -1,0 +1,70 @@
+# Weekly version updates, grouped so that routine bumps arrive as a few pull requests.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "build(deps)"
+    groups:
+      # The Angular packages and TypeScript constrain each other's versions, so they move together.
+      angular:
+        patterns: ["@angular/*", "typescript"]
+      npm-minor:
+        patterns: ["*"]
+        exclude-patterns: ["@angular/*", "typescript"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: nuget
+    directories:
+      - /src-backend/AzureAdmin.API
+      - /src-backend/AzureAdmin.API.Tests
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "build(deps)"
+    groups:
+      nuget-minor:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      # These follow the target framework (net10.0), so their major versions move with a .NET upgrade.
+      - dependency-name: "Microsoft.AspNetCore.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.EntityFrameworkCore.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.Bcl.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Npgsql.*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "build(deps)"
+    ignore:
+      - dependency-name: "dotnet/*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "build(deps)"
+    ignore:
+      # A new Postgres major cannot read existing data volumes (see AGENTS.md, backward compatibility).
+      - dependency-name: "postgres"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "ci(deps)"
