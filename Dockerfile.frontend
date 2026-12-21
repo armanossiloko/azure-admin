@@ -1,6 +1,6 @@
 # Angular SPA served by nginx (proxies /api to backend). Build from repo root:
 #   docker build -f Dockerfile.frontend .
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 
 COPY package.json package-lock.json ./
